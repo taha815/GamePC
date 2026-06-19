@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Game PC</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#111;
+  color:white;
+}
+
+header{
+  background:#222;
+  padding:20px;
+  text-align:center;
+}
+
+input{
+  width:80%;
+  padding:10px;
+  margin-top:10px;
+}
+
+.card{
+  background:#1f1f1f;
+  margin:15px;
+  padding:15px;
+  border-radius:10px;
+}
+
+button{
+  padding:10px;
+  width:100%;
+  background:#00c3ff;
+  border:none;
+  font-weight:bold;
+}
+
+.page{
+  display:none;
+  padding:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>🎮 Game PC</h1>
+<input id="search" placeholder="جستجوی بازی...">
+</header>
+
+<!-- صفحه اصلی -->
+<div id="home">
+
+<div class="card">
+<h2>Minecraft</h2>
+<p>ساخت و بقا</p>
+<button onclick="openPage('mc')">مشاهده</button>
+</div>
+
+<div class="card">
+<h2>GTA V</h2>
+<p>جهان‌باز</p>
+<button onclick="openPage('gta')">مشاهده</button>
+</div>
+
+<div class="card">
+<h2>Spider-Man</h2>
+<p>اکشن قهرمانی</p>
+<button onclick="openPage('sp')">مشاهده</button>
+</div>
+
+</div>
+
+<!-- صفحه Minecraft -->
+<div class="page" id="mc">
+<h2>Minecraft</h2>
+<p>بازی ساخت و بقا در دنیای آزاد</p>
+<button onclick="back()">برگشت</button>
+</div>
+
+<!-- GTA -->
+<div class="page" id="gta">
+<h2>GTA V</h2>
+<p>بازی جهان‌باز و ماموریت‌ها</p>
+<button onclick="back()">برگشت</button>
+</div>
+
+<!-- Spider -->
+<div class="page" id="sp">
+<h2>Spider-Man</h2>
+<p>بازی ابرقهرمانی</p>
+<button onclick="back()">برگشت</button>
+</div>
+
+<script>
+function openPage(id){
+  document.getElementById("home").style.display="none";
+  document.getElementById(id).style.display="block";
+}
+
+function back(){
+  document.getElementById("home").style.display="block";
+  document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+}
+</script>
+
+</body>
+</html>
